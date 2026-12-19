@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Bank Whack-a-Mole | 食物银行打地鼠</title>
+<style>
+:root{--navy:#173b55;--blue:#dff2ff;--sky:#b9e2fa;--green:#21865b;--red:#c74747;--gold:#f4bd45;--ink:#173047}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(145deg,#eaf7ff,#fff8e8);min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 36px}
+header{text-align:center;margin-bottom:16px}
+h1{font-size:clamp(1.7rem,4vw,2.7rem);margin:4px 0;color:var(--navy)}
+.sub{font-weight:700;color:#47718b}
+.pill{display:inline-block;background:#fff;border:1px solid #c9e3f2;border-radius:999px;padding:6px 12px;font-size:.85rem;margin:4px}
+.panel{background:#ffffffdc;border:1px solid #d5e9f5;border-radius:20px;padding:16px;box-shadow:0 8px 25px #1c527018}
+.instructions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.instructions h2{font-size:1rem;margin:0 0 6px}
+.instructions p{margin:4px 0;font-size:.93rem;line-height:1.5}
+.status{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#f2f9fd;border-radius:14px;padding:10px;text-align:center;border:1px solid #dceef8}
+.stat strong{display:block;font-size:1.65rem;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{font-size:.8rem;color:#557287}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;font-weight:800}
+.primary{background:var(--green);color:white;box-shadow:0 4px 0 #146344}
+.secondary{background:#e7f2f8;color:var(--navy);border:1px solid #c6dfed}
+button:disabled{opacity:.45;cursor:not-allowed}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:650px;margin:16px auto 8px}
+.hole{height:clamp(105px,19vw,155px);position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#d8effb 0 53%,#8ac18a 53%);border:3px solid #9bc9df;box-shadow:inset 0 -9px 0 #6ca66d;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.hole:after{content:"";position:absolute;bottom:8px;width:74%;height:25px;border-radius:50%;background:#684a36;box-shadow:inset 0 5px 5px #3e2b21}
+.item{position:relative;z-index:2;border:0;background:transparent;width:100%;height:100%;font-size:clamp(2.4rem,7vw,4.4rem);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px;transform:translateY(5px);transition:transform .12s}
+.item .name{font-size:clamp(.65rem,1.7vw,.9rem);font-weight:800;background:#ffffffed;border-radius:9px;padding:2px 7px;max-width:95%;line-height:1.2}
+.item.good{filter:drop-shadow(0 3px 2px #277c4b44)}
+.item.bad{filter:drop-shadow(0 3px 2px #a53a3a44)}
+.item:active{transform:scale(.92)}
+.hole.empty .item{visibility:hidden}
+.hole.goodpop{border-color:#46ae79}
+.hole.badpop{border-color:#e27b70}
+.legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:.88rem;margin:8px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.feedback{text-align:center;min-height:28px;font-weight:800;margin:8px}
+.note{text-align:center;color:#577185;font-size:.83rem;margin-top:6px}
+.result{display:none;margin-top:16px}
+.result h2{margin:0 0 8px;color:var(--navy)}
+.lesson{background:#f0f8ed;border-left:5px solid #5a9b5e;border-radius:12px;padding:12px;line-height:1.55}
+.result p{line-height:1.5}
+.small{font-size:.82rem;color:#607b8c}
+@media(max-width:650px){.instructions{grid-template-columns:1fr}.wrap{padding:14px 10px}.panel{padding:12px}.board{gap:8px}.hole{border-radius:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="pill">慈济食物银行 · Tzu Chi Food Bank</div>
+  <h1>🍚 Food Bank Whack-a-Mole</h1>
+  <div class="sub">惜食护物，捐赠要用心 · Rescue Food, Reduce Waste</div>
+</header>
+
+<section class="instructions panel">
+  <div>
+    <h2>🎮 游戏规则 | How to Play</h2>
+    <p>看到<strong>适合捐赠</strong>的食品就点击 / Hit！</p>
+    <p>看到<strong>不适合捐赠</strong>的物品就不要碰！</p>
+    <p>正确 +1 分；误打 -1 分。游戏时间只有 <strong>20 秒</strong>！</p>
+  </div>
+  <div>
+    <h2>🎯 Game Rules</h2>
+    <p>Tap the food that is <strong>safe and suitable to donate</strong>.</p>
+    <p>Do NOT tap expired, spoiled, opened or unsuitable items.</p>
+    <p>Correct hit: <strong>+1</strong> · Wrong hit: <strong>-1</strong>. You have <strong>20 seconds</strong>!</p>
+  </div>
+</section>
+
+<div class="status">
+  <div class="stat"><strong id="time">20</strong><span>剩余时间 · Seconds</span></div>
+  <div class="stat"><strong id="score">0</strong><span>分数 · Score</span></div>
+  <div class="stat"><strong id="hits">0</strong><span>正确命中 · Correct hits</span></div>
+</div>
+
+<div class="controls">
+  <button class="primary" id="startBtn">开始游戏 / Start Game</button>
+  <button class="secondary" id="resetBtn">重新开始 / Reset</button>
+</div>
+
+<div class="legend">
+  <span><i class="dot" style="background:#46ae79"></i>可捐赠 · Suitable</span>
+  <span><i class="dot" style="background:#e27b70"></i>不可捐赠 · Not suitable</span>
+</div>
+
+<div class="board" id="board" aria-label="Food bank whack-a-mole game board"></div>
+<div class="feedback" id="feedback">按下 Start Game 开始挑战！ / Press Start Game to play!</div>
+
+<section class="result panel" id="result">
+  <h2>🏁 挑战完成！Challenge Complete!</h2>
+  <p id="resultSummary"></p>
+  <div class="lesson" id="lesson"></div>
+  <p class="small"><strong>记住：</strong>食物捐赠必须未开封、在有效期内、包装完整，并妥善储存。食品安全永远第一。<br>
+  <strong>Remember:</strong> Donate only unopened, in-date food with intact packaging and proper storage. Food safety comes first.</p>
+  <div class="controls"><button class="primary" id="playAgain">再玩一次 / Play Again</button></div>
+</section>
+</div>
+<script>
+const goodItems = [
+  ["🍚","白米 / Rice"],
+  ["🥫","罐头食品 / Canned food"],
+  ["🍜","干面 / Dried noodles"],
+  ["🍪","饼干 / Biscuits"],
+  ["🥛","盒装牛奶 / UHT milk"],
+  ["🫗","食用油 / Cooking oil"],
+  ["🥣","燕麦 / Oats"],
+  ["🍝","米粉 / Vermicelli"]
+];
+const badItems = [
+  ["🍞","发霉面包 / Moldy bread"],
+  ["📅","过期食品 / Expired food"],
+  ["🥫","已开封罐头 / Opened can"],
+  ["🥬","腐烂蔬菜 / Rotten vegetables"],
+  ["🤢","膨胀罐头 / Swollen can"],
+  ["💧","破损漏液包装 / Damaged or leaking package"],
+  ["🍽️","吃剩的食物 / Leftover food"],
+  ["🍑","发霉水果 / Moldy fruit"],
+  ["🧦","旧袜子 / Old socks"],
+  ["📱","坏手机 / Broken phone"],
+  ["🧻","用过的纸巾 / Used tissue"],
+  ["🧸","坏玩具 / Broken toy"],
+  ["🧴","空塑料瓶 / Empty plastic bottle"],
+  ["👟","破旧鞋子 / Worn-out shoes"]
+];
+const board = document.getElementById("board");
+const timeEl = document.getElementById("time"), scoreEl=document.getElementById("score"), hitsEl=document.getElementById("hits");
+const feedback=document.getElementById("feedback"), result=document.getElementById("result");
+let score=0, hits=0, time=20, running=false, timer=null, spawnTimer=null, lastType="", active=new Map(), nextId=0;
+const holes=[];
+for(let i=0;i<9;i++){
+  const hole=document.createElement("div"); hole.className="hole empty";
+  const btn=document.createElement("button"); btn.className="item"; btn.type="button"; btn.setAttribute("aria-label","Empty hole");
+  btn.addEventListener("click",()=>hitHole(i));
+  hole.appendChild(btn); board.appendChild(hole); holes.push({hole,btn});
+}
+function shufflePick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function update(){timeEl.textContent=time;scoreEl.textContent=score;hitsEl.textContent=hits}
+function clearHole(i){holes[i].hole.className="hole empty";holes[i].btn.innerHTML="";holes[i].btn.className="item";holes[i].btn.disabled=true;active.delete(i)}
+function clearAll(){for(let i=0;i<9;i++)clearHole(i)}
+function spawn(){
+  if(!running)return;
+  const free=holes.map((_,i)=>i).filter(i=>!active.has(i));
+  if(!free.length){setTimeout(spawn,180);return}
+  // Alternate good and bad targets so players cannot rely on a repeating location or type.
+  const type=lastType==="good"?"bad":lastType==="bad"?"good":(Math.random()<.5?"good":"bad");
+  lastType=type;
+  const i=shufflePick(free), item=shufflePick(type==="good"?goodItems:badItems);
+  const id=++nextId;
+  active.set(i,{type,id});
+  const {hole,btn}=holes[i];
+  hole.className="hole "+(type==="good"?"goodpop":"badpop");
+  btn.className="item "+type;
+  btn.disabled=false;
+  btn.innerHTML=`<span>${item[0]}</span><span class="name">${item[1]}</span>`;
+  btn.setAttribute("aria-label",item[1]);
+  const lifetime=1450;
+  setTimeout(()=>{const a=active.get(i);if(a&&a.id===id){if(type==="good"){feedback.textContent="Missed a suitable donation! 漏掉了可捐赠物品！";}clearHole(i);}},lifetime);
+  const delay=430+Math.random()*300;
+  spawnTimer=setTimeout(spawn,delay);
+}
+function hitHole(i){
+  if(!running)return;
+  const a=active.get(i); if(!a)return;
+  if(a.type==="good"){score++;hits++;feedback.textContent="✅ Correct! 选对了！ +1";}
+  else{score=Math.max(0,score-1);feedback.textContent="❌ Oops! 这个不适合捐赠！ -1";}
+  clearHole(i);update();
+}
+function start(){
+  if(running)return;
+  score=0;hits=0;time=20;lastType="";nextId=0;update();clearAll();result.style.display="none";running=true;
+  feedback.textContent="Go! 找到适合捐赠的食品！";
+  spawn();
+  timer=setInterval(()=>{time--;update();if(time<=0)endGame()},1000);
+}
+function endGame(){
+  running=false;clearInterval(timer);clearTimeout(spawnTimer);clearAll();
+  const resultSummary=document.getElementById("resultSummary");
+  resultSummary.innerHTML=`你的最终分数是 <strong>${score}</strong> 分！ Final score: <strong>${score}</strong>. 正确命中 ${hits} 次。`;
+  let title,body;
+  if(score>=12){title="🌟 Food Bank Champion! 食物银行小达人！";body="你反应敏捷，也懂得分辨适合捐赠的物资！继续把惜食和关怀带进生活。 You did a great job identifying suitable donations. Keep reducing waste and sharing with care!";}
+  else if(score>=6){title="👏 Great Effort! 做得不错！";body="你已经掌握基本概念。记得捐赠前检查有效期、包装和食品状态。You're getting the idea! Always check expiry dates, packaging and food condition before donating.";}
+  else{title="💚 Keep Learning! 继续加油！";body="别担心，游戏提醒我们要先了解食品安全和受惠者需要，才能做出负责任的捐赠。Keep practising! Responsible giving means checking food safety and thinking about what beneficiaries need.";}
+  document.getElementById("lesson").innerHTML=`<strong>${title}</strong><br>${body}<br><br><strong>Lesson Learned｜游戏启发</strong><br>慈善不是把自己不要的东西随便送出去。真正的捐赠，是提供安全、完整、有价值而且适合受惠者的物资。<br><em>Charity is not about giving away things we no longer want. It is about sharing safe, good-quality items that are genuinely useful to others.</em>`;
+  result.style.display="block";feedback.textContent="时间到！Time's up!";
+}
+document.getElementById("startBtn").addEventListener("click",start);
+document.getElementById("resetBtn").addEventListener("click",()=>{running=false;clearInterval(timer);clearTimeout(spawnTimer);clearAll();score=0;hits=0;time=20;update();result.style.display="none";feedback.textContent="按下 Start Game 开始挑战！ / Press Start Game to play!";});
+document.getElementById("playAgain").addEventListener("click",start);
+update();
+</script>
+</body>
+</html>
