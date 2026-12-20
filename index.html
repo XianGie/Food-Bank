@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Food Bank Whack-a-Mole | 食物银行打地鼠</title>
+<title>Food Bank Whack-a-Mole | 食物銀行打地鼠</title>
 <style>
 :root{--navy:#173b55;--blue:#dff2ff;--sky:#b9e2fa;--green:#21865b;--red:#c74747;--gold:#f4bd45;--ink:#173047}
 *{box-sizing:border-box}
@@ -52,17 +52,17 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <body>
 <div class="wrap">
 <header>
-  <div class="pill">慈济食物银行 · Tzu Chi Food Bank</div>
+  <div class="pill">慈濟食物銀行 · Tzu Chi Food Bank</div>
   <h1>🍚 Food Bank Whack-a-Mole</h1>
-  <div class="sub">惜食护物，捐赠要用心 · Rescue Food, Reduce Waste</div>
+  <div class="sub">惜食護物，捐贈要用心 · Rescue Food, Reduce Waste</div>
 </header>
 
 <section class="instructions panel">
   <div>
-    <h2>🎮 游戏规则 | How to Play</h2>
-    <p>看到<strong>适合捐赠</strong>的食品就点击 / Hit！</p>
-    <p>看到<strong>不适合捐赠</strong>的物品就不要碰！</p>
-    <p>正确 +1 分；误打 -1 分。游戏时间只有 <strong>20 秒</strong>！</p>
+    <h2>🎮 游戲規則 | How to Play</h2>
+    <p>看到<strong>適合捐贈</strong>的食品就點擊 / Hit！</p>
+    <p>看到<strong>不適合捐贈</strong>的物品就不要碰！</p>
+    <p>正確 +1 分；誤打 -1 分。游戲時間只有 <strong>20 秒</strong>！</p>
   </div>
   <div>
     <h2>🎯 Game Rules</h2>
@@ -73,29 +73,29 @@ button:disabled{opacity:.45;cursor:not-allowed}
 </section>
 
 <div class="status">
-  <div class="stat"><strong id="time">20</strong><span>剩余时间 · Seconds</span></div>
-  <div class="stat"><strong id="score">0</strong><span>分数 · Score</span></div>
-  <div class="stat"><strong id="hits">0</strong><span>正确命中 · Correct hits</span></div>
+  <div class="stat"><strong id="time">20</strong><span>剩餘時間 · Seconds</span></div>
+  <div class="stat"><strong id="score">0</strong><span>分數 · Score</span></div>
+  <div class="stat"><strong id="hits">0</strong><span>正確命中 · Correct hits</span></div>
 </div>
 
 <div class="controls">
-  <button class="primary" id="startBtn">开始游戏 / Start Game</button>
-  <button class="secondary" id="resetBtn">重新开始 / Reset</button>
+  <button class="primary" id="startBtn">開始游戲 / Start Game</button>
+  <button class="secondary" id="resetBtn">重新開始 / Reset</button>
 </div>
 
 <div class="legend">
-  <span><i class="dot" style="background:#46ae79"></i>可捐赠 · Suitable</span>
-  <span><i class="dot" style="background:#e27b70"></i>不可捐赠 · Not suitable</span>
+  <span><i class="dot" style="background:#46ae79"></i>可捐贈 · Suitable</span>
+  <span><i class="dot" style="background:#e27b70"></i>不可捐贈 · Not suitable</span>
 </div>
 
 <div class="board" id="board" aria-label="Food bank whack-a-mole game board"></div>
-<div class="feedback" id="feedback">按下 Start Game 开始挑战！ / Press Start Game to play!</div>
+<div class="feedback" id="feedback">按下 Start Game 開始挑戰！ / Press Start Game to play!</div>
 
 <section class="result panel" id="result">
-  <h2>🏁 挑战完成！Challenge Complete!</h2>
+  <h2>🏁 挑戰完成！Challenge Complete!</h2>
   <p id="resultSummary"></p>
   <div class="lesson" id="lesson"></div>
-  <p class="small"><strong>记住：</strong>食物捐赠必须未开封、在有效期内、包装完整，并妥善储存。食品安全永远第一。<br>
+  <p class="small"><strong>記住：</strong>食物捐贈必須未開封、在有效期內、包裝完整，並妥善儲存。食品安全永遠第一。<br>
   <strong>Remember:</strong> Donate only unopened, in-date food with intact packaging and proper storage. Food safety comes first.</p>
   <div class="controls"><button class="primary" id="playAgain">再玩一次 / Play Again</button></div>
 </section>
@@ -103,29 +103,29 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <script>
 const goodItems = [
   ["🍚","白米 / Rice"],
-  ["🥫","罐头食品 / Canned food"],
-  ["🍜","干面 / Dried noodles"],
-  ["🍪","饼干 / Biscuits"],
-  ["🥛","盒装牛奶 / UHT milk"],
+  ["🥫","罐頭食品 / Canned food"],
+  ["🍜","乾麵 / Dried noodles"],
+  ["🍪","餅乾 / Biscuits"],
+  ["🥛","盒裝牛奶 / UHT milk"],
   ["🫗","食用油 / Cooking oil"],
-  ["🥣","燕麦 / Oats"],
+  ["🥣","燕麥 / Oats"],
   ["🍝","米粉 / Vermicelli"]
 ];
 const badItems = [
-  ["🍞","发霉面包 / Moldy bread"],
-  ["📅","过期食品 / Expired food"],
-  ["🥫","已开封罐头 / Opened can"],
-  ["🥬","腐烂蔬菜 / Rotten vegetables"],
-  ["🤢","膨胀罐头 / Swollen can"],
-  ["💧","破损漏液包装 / Damaged or leaking package"],
+  ["🍞","發霉麵包 / Moldy bread"],
+  ["📅","過期食品 / Expired food"],
+  ["🥫","已開封罐頭 / Opened can"],
+  ["🥬","腐爛蔬菜 / Rotten vegetables"],
+  ["🤢","膨脹罐頭 / Swollen can"],
+  ["💧","破損漏液包裝 / Damaged or leaking package"],
   ["🍽️","吃剩的食物 / Leftover food"],
-  ["🍑","发霉水果 / Moldy fruit"],
-  ["🧦","旧袜子 / Old socks"],
-  ["📱","坏手机 / Broken phone"],
-  ["🧻","用过的纸巾 / Used tissue"],
-  ["🧸","坏玩具 / Broken toy"],
+  ["🍑","發霉水果 / Moldy fruit"],
+  ["🧦","舊襪子 / Old socks"],
+  ["📱","壞手機 / Broken phone"],
+  ["🧻","用過的紙巾 / Used tissue"],
+  ["🧸","壞玩具 / Broken toy"],
   ["🧴","空塑料瓶 / Empty plastic bottle"],
-  ["👟","破旧鞋子 / Worn-out shoes"]
+  ["👟","破舊鞋子 / Worn-out shoes"]
 ];
 const board = document.getElementById("board");
 const timeEl = document.getElementById("time"), scoreEl=document.getElementById("score"), hitsEl=document.getElementById("hits");
@@ -159,37 +159,37 @@ function spawn(){
   btn.innerHTML=`<span>${item[0]}</span><span class="name">${item[1]}</span>`;
   btn.setAttribute("aria-label",item[1]);
   const lifetime=1450;
-  setTimeout(()=>{const a=active.get(i);if(a&&a.id===id){if(type==="good"){feedback.textContent="Missed a suitable donation! 漏掉了可捐赠物品！";}clearHole(i);}},lifetime);
+  setTimeout(()=>{const a=active.get(i);if(a&&a.id===id){if(type==="good"){feedback.textContent="Missed a suitable donation! 漏掉了可捐贈物品！";}clearHole(i);}},lifetime);
   const delay=430+Math.random()*300;
   spawnTimer=setTimeout(spawn,delay);
 }
 function hitHole(i){
   if(!running)return;
   const a=active.get(i); if(!a)return;
-  if(a.type==="good"){score++;hits++;feedback.textContent="✅ Correct! 选对了！ +1";}
-  else{score=Math.max(0,score-1);feedback.textContent="❌ Oops! 这个不适合捐赠！ -1";}
+  if(a.type==="good"){score++;hits++;feedback.textContent="✅ Correct! 選對了！ +1";}
+  else{score=Math.max(0,score-1);feedback.textContent="❌ Oops! 這個不適合捐贈！ -1";}
   clearHole(i);update();
 }
 function start(){
   if(running)return;
   score=0;hits=0;time=20;lastType="";nextId=0;update();clearAll();result.style.display="none";running=true;
-  feedback.textContent="Go! 找到适合捐赠的食品！";
+  feedback.textContent="Go! 找到適合捐贈的食品！";
   spawn();
   timer=setInterval(()=>{time--;update();if(time<=0)endGame()},1000);
 }
 function endGame(){
   running=false;clearInterval(timer);clearTimeout(spawnTimer);clearAll();
   const resultSummary=document.getElementById("resultSummary");
-  resultSummary.innerHTML=`你的最终分数是 <strong>${score}</strong> 分！ Final score: <strong>${score}</strong>. 正确命中 ${hits} 次。`;
+  resultSummary.innerHTML=`你的最終分數是 <strong>${score}</strong> 分！ Final score: <strong>${score}</strong>. 正確命中 ${hits} 次。`;
   let title,body;
-  if(score>=12){title="🌟 Food Bank Champion! 食物银行小达人！";body="你反应敏捷，也懂得分辨适合捐赠的物资！继续把惜食和关怀带进生活。 You did a great job identifying suitable donations. Keep reducing waste and sharing with care!";}
-  else if(score>=6){title="👏 Great Effort! 做得不错！";body="你已经掌握基本概念。记得捐赠前检查有效期、包装和食品状态。You're getting the idea! Always check expiry dates, packaging and food condition before donating.";}
-  else{title="💚 Keep Learning! 继续加油！";body="别担心，游戏提醒我们要先了解食品安全和受惠者需要，才能做出负责任的捐赠。Keep practising! Responsible giving means checking food safety and thinking about what beneficiaries need.";}
-  document.getElementById("lesson").innerHTML=`<strong>${title}</strong><br>${body}<br><br><strong>Lesson Learned｜游戏启发</strong><br>慈善不是把自己不要的东西随便送出去。真正的捐赠，是提供安全、完整、有价值而且适合受惠者的物资。<br><em>Charity is not about giving away things we no longer want. It is about sharing safe, good-quality items that are genuinely useful to others.</em>`;
-  result.style.display="block";feedback.textContent="时间到！Time's up!";
+  if(score>=12){title="🌟 Food Bank Champion! 食物銀行小達人！";body="你反應敏捷，也懂得分辨適合捐贈的物資！繼續把惜食和關懷帶進生活。 You did a great job identifying suitable donations. Keep reducing waste and sharing with care!";}
+  else if(score>=6){title="👏 Great Effort! 做得不錯！";body="你已經掌握基本概念。記得捐贈前檢查有效期、包裝和食品狀態。You're getting the idea! Always check expiry dates, packaging and food condition before donating.";}
+  else{title="💚 Keep Learning! 繼續加油！";body="別擔心，游戲提醒我們要先瞭解食品安全和受惠者需要，才能做出負責任的捐贈。Keep practising! Responsible giving means checking food safety and thinking about what beneficiaries need.";}
+  document.getElementById("lesson").innerHTML=`<strong>${title}</strong><br>${body}<br><br><strong>Lesson Learned｜游戲啓發</strong><br>慈善不是把自己不要的東西隨便送出去。真正的捐贈，是提供安全、完整、有價值而且適合受惠者的物資。<br><em>Charity is not about giving away things we no longer want. It is about sharing safe, good-quality items that are genuinely useful to others.</em>`;
+  result.style.display="block";feedback.textContent="時間到！Time's up!";
 }
 document.getElementById("startBtn").addEventListener("click",start);
-document.getElementById("resetBtn").addEventListener("click",()=>{running=false;clearInterval(timer);clearTimeout(spawnTimer);clearAll();score=0;hits=0;time=20;update();result.style.display="none";feedback.textContent="按下 Start Game 开始挑战！ / Press Start Game to play!";});
+document.getElementById("resetBtn").addEventListener("click",()=>{running=false;clearInterval(timer);clearTimeout(spawnTimer);clearAll();score=0;hits=0;time=20;update();result.style.display="none";feedback.textContent="按下 Start Game 開始挑戰！ / Press Start Game to play!";});
 document.getElementById("playAgain").addEventListener("click",start);
 update();
 </script>
